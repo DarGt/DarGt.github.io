@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "lang": "es",
+    "pdf_filename": "CV_Darwin_Rincon_Harvard.pdf",
+    "page_title": "Darwin Rincón — Ingeniero en Informática | Python & Django",
+    "meta_description": "CV Web y portafolio de Darwin Joseph Rincón Chacón, Ingeniero en Informática (UPTAIET) especializado en desarrollo backend y web con Python, Django, DRF y MySQL."
+  },
+  "basics": {
+    "name": "Darwin Joseph Rincón Chacón",
+    "short_name": "Darwin Rincón",
+    "title": "Ingeniero en Informática",
+    "headline": "Desarrollador Backend & Web (Python · Django · APIs REST · MySQL)",
+    "availability": "Disponible para oportunidades remotas o presenciales",
+    "location": "San Cristóbal, Táchira, Venezuela",
+    "phone": "+58 414-7191990",
+    "phone_href": "+584147191990",
+    "email": "darwinrincon540@gmail.com",
+    "github": "https://github.com/DarGt",
+    "github_label": "github.com/DarGt",
+    "website": "https://dargt.github.io",
+    "website_label": "dargt.github.io",
+    "linkedin": "",
+    "linkedin_label": "",
+    "summary": "Ingeniero en Informática egresado de la UPTAIET con enfoque en desarrollo backend y aplicaciones web con Python, Django y Django REST Framework. Experiencia construyendo APIs REST seguras con JWT, control de acceso basado en roles (RBAC), documentación OpenAPI/Swagger, pagos con Stripe y bases de datos relacionales MySQL, complementada con experiencia operativa en e-commerce internacional (Amazon España)."
+  },
+  "experience": [
+    {
+      "role": "Especialista de Operaciones E-Commerce (Amazon)",
+      "company": "Gestión de Comercios E-Commerce — Mercado España",
+      "location": "Remoto",
+      "period": "Oct. 2023 – Dic. 2023",
+      "highlights": [
+        "Administré la operación diaria de tiendas de empresas españolas en Amazon durante la campaña de temporada alta (Q4).",
+        "Realicé seguimiento continuo de métricas de ventas, desempeño de catálogo e indicadores comerciales para respaldar decisiones de negocio.",
+        "Coordiné reportes periódicos y control operativo cumpliendo estándares de servicio para clientes internacionales."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sistema Integral de E-Commerce, Inventario y API REST (Ferretería)",
+      "subtitle": "Aplicación Web Full-Stack & Backend Móvil · Proyecto Colaborativo",
+      "period": "2025 – 2026",
+      "repo_url": "https://github.com/DarGt/Proyecto-de-3er-a-o",
+      "repo_label": "github.com/DarGt/Proyecto-de-3er-a-o",
+      "tech": [
+        "Python",
+        "Django 6",
+        "DRF",
+        "MySQL",
+        "JWT",
+        "RBAC",
+        "Swagger/OpenAPI",
+        "Stripe",
+        "Django Unfold",
+        "Bootstrap 5"
+      ],
+      "summary": "Plataforma web de comercio electrónico, gestión de inventario y API REST diseñada para soportar tanto la tienda web como una aplicación móvil en Flutter.",
+      "highlights": [
+        "Diseñé e implementé endpoints REST con Django REST Framework, autenticación JWT (SimpleJWT), paginación, filtros avanzados y documentación interactiva con Swagger/OpenAPI y ReDoc.",
+        "Implementé control de acceso basado en roles (RBAC), dashboard de reportes ejecutivos, panel administrativo personalizado con Django Unfold y exportación de datos.",
+        "Integré pagos con Stripe, alertas de inventario bajo, notificaciones SMTP y generación automatizada de recibos y reportes en PDF (WeasyPrint/FPDF) trabajando con flujo de ramas en Git."
+      ]
+    },
+    {
+      "name": "Sistema de Cotización y Control Automotriz — Los Toros (Chile)",
+      "subtitle": "Aplicación de Escritorio · Facturación y Gestión de Taller",
+      "period": "2024 – 2026",
+      "repo_url": "https://github.com/DarGt/los-toros-cotizaciones",
+      "repo_label": "github.com/DarGt/los-toros-cotizaciones",
+      "tech": [
+        "Python",
+        "CustomTkinter",
+        "MySQL",
+        "FPDF",
+        "PBKDF2",
+        "RBAC",
+        "unittest"
+      ],
+      "summary": "Software de escritorio para un taller de desabolladura y pintura en Chile, orientado a la gestión de clientes, vehículos, cotizaciones con IVA y emisión de documentos PDF.",
+      "highlights": [
+        "Automaticé el registro de clientes (RUT) y vehículos (patente, VIN) con cálculo exacto de mano de obra, repuestos, total neto e IVA del 19% (Chile) y emisión de cotizaciones PDF numeradas secuencialmente.",
+        "Implementé autenticación con contraseñas hasheadas (PBKDF2-HMAC-SHA256) y control de permisos de dos niveles (Administrador / Empleado) restringiendo la eliminación de registros en UI y repositorio.",
+        "Modelé el esquema relacional en MySQL con llaves foráneas, consultas SQL parametrizadas y pruebas unitarias automatizadas con unittest."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Ingeniería en Informática",
+      "institution": "Universidad Politécnica Territorial Agroindustrial del Estado Táchira (UPTAIET)",
+      "location": "San Cristóbal, Venezuela",
+      "period": "2022 – 2026",
+      "details": "Título universitario en Ingeniería en Informática. Enfoque en ingeniería de software, bases de datos relacionales y desarrollo de aplicaciones web."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Lenguajes",
+      "items": ["Python", "JavaScript", "SQL", "HTML5", "CSS3"]
+    },
+    {
+      "category": "Frameworks y Librerías",
+      "items": ["Django", "Django REST Framework", "Bootstrap 5", "Django Unfold", "CustomTkinter", "WeasyPrint", "FPDF"]
+    },
+    {
+      "category": "Bases de Datos y APIs",
+      "items": ["MySQL", "APIs REST", "JWT (SimpleJWT)", "RBAC", "Swagger / OpenAPI", "Stripe"]
+    },
+    {
+      "category": "Herramientas y Prácticas",
+      "items": ["Git", "GitHub (GitFlow / ramas)", "Postman", "VS Code", "XAMPP", "Pruebas unitarias (unittest)"]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Español",
+      "level": "Nativo"
+    },
+    {
+      "name": "Inglés",
+      "level": "Intermedio B1"
+    }
+  ]
+}

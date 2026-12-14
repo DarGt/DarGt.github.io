@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{META_DESCRIPTION}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbfbf9;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f0;
+      --ink: #141514;
+      --ink-muted: #4b504d;
+      --ink-soft: #6e7470;
+      --border: #e4e4de;
+      --accent: #0f766e;
+      --accent-hover: #0d5e58;
+      --accent-soft: #e6f4f1;
+      --shadow: 0 1px 2px rgba(20, 21, 20, 0.04), 0 8px 24px rgba(20, 21, 20, 0.04);
+      --radius: 12px;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0e0e;
+      --surface: #131616;
+      --surface-subtle: #1b2020;
+      --ink: #f1f2f0;
+      --ink-muted: #b4bab6;
+      --ink-soft: #858d88;
+      --border: #252b2a;
+      --accent: #2dd4bf;
+      --accent-hover: #5eead4;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #06211e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink-soft);
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .hero {
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 3.1rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .hero-headline {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-summary {
+      max-width: 740px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+    }
+
+    .meta-strip a {
+      color: var(--ink-muted);
+    }
+
+    .meta-strip a:hover {
+      color: var(--accent);
+    }
+
+    section.block {
+      padding-top: 44px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .card-period {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .card-subtitle {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+    }
+
+    .card-summary {
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+      font-size: 14.8px;
+    }
+
+    .card-list {
+      margin-left: 18px;
+      margin-bottom: 16px;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+    }
+
+    .card-list li {
+      margin-bottom: 6px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .skill-box h3 {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .topbar-inner {
+        padding: 12px 16px;
+      }
+      .container {
+        padding: 32px 16px 56px;
+      }
+      .card-top {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">{{SHORT_NAME}}</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#educacion">Educación</a>
+        <a href="#habilidades">Stack</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" type="button" aria-label="Cambiar tema">Tema</button>
+        <a class="btn btn-primary" href="{{PDF_FILENAME}}" download>CV Harvard (PDF)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="availability">
+        <span class="availability-dot" aria-hidden="true"></span>
+        <span>{{TITLE}} · {{AVAILABILITY}}</span>
+      </div>
+      <h1>{{NAME}}</h1>
+      <p class="hero-headline">{{HEADLINE}}</p>
+      <p class="hero-summary">{{SUMMARY}}</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{PDF_FILENAME}}" download>Descargar CV Formato Harvard (PDF)</a>
+        <a class="btn btn-ghost" href="harvard.html">Ver versión Harvard</a>
+        <button id="copyEmailBtn" class="btn btn-ghost" type="button" data-email="{{EMAIL}}">Copiar correo</button>
+        <a class="btn btn-ghost" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {{LINKEDIN_BTN_HTML}}
+      </div>
+
+      <div class="meta-strip">
+        <span>{{LOCATION}}</span>
+        <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+        <a href="tel:{{PHONE_HREF}}">{{PHONE}}</a>
+        <a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">{{GITHUB_LABEL}}</a>
+      </div>
+    </section>
+
+    <section id="proyectos" class="block">
+      <div class="section-head">
+        <h2>Proyectos Destacados</h2>
+        <span class="section-kicker">Ingeniería aplicada</span>
+      </div>
+      <div class="projects-grid">
+        {{WEB_PROJECTS_HTML}}
+      </div>
+    </section>
+
+    <section id="experiencia" class="block">
+      <div class="section-head">
+        <h2>Experiencia Profesional</h2>
+        <span class="section-kicker">Entorno comercial</span>
+      </div>
+      <div class="timeline">
+        {{WEB_EXPERIENCE_HTML}}
+      </div>
+    </section>
+
+    <section id="educacion" class="block">
+      <div class="section-head">
+        <h2>Formación Académica</h2>
+        <span class="section-kicker">Título universitario</span>
+      </div>
+      <div class="timeline">
+        {{WEB_EDUCATION_HTML}}
+      </div>
+    </section>
+
+    <section id="habilidades" class="block">
+      <div class="section-head">
+        <h2>Stack Técnico e Idiomas</h2>
+        <span class="section-kicker">Herramientas</span>
+      </div>
+      <div class="skills-grid">
+        {{WEB_SKILLS_HTML}}
+        {{WEB_LANGUAGES_HTML}}
+      </div>
+    </section>
+
+    <footer>
+      <span>{{NAME}} · {{TITLE}}</span>
+      <div style="display:flex; gap:16px;">
+        <a href="harvard.html">Versión Harvard</a>
+        <a href="{{PDF_FILENAME}}" download>PDF ATS</a>
+        <a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.getElementById("themeToggle");
+      const saved = localStorage.getItem("cv-theme");
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initial = saved || (prefersDark ? "dark" : "light");
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        toggle.textContent = theme === "dark" ? "Claro" : "Oscuro";
+      }
+
+      applyTheme(initial);
+
+      toggle.addEventListener("click", function () {
+        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("cv-theme", next);
+        applyTheme(next);
+      });
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const toast = document.getElementById("toast");
+      let timer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const email = copyBtn.getAttribute("data-email");
+          if (navigator.clipboard && email) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast("Correo copiado: " + email);
+            });
+          } else {
+            window.location.href = "mailto:" + email;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

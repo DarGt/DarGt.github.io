@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darwin Joseph Rincón Chacón — CV Formato Harvard</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.38in 0.52in;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background: #ffffff;
+      color: #111111;
+      font-family: "Georgia", "Times New Roman", Times, serif;
+      font-size: 9.15pt;
+      line-height: 1.28;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 7.38in;
+      margin: 0 auto;
+    }
+
+    @media screen {
+      body {
+        background: #ecece8;
+        padding: 28px 16px;
+      }
+      .page {
+        background: #ffffff;
+        padding: 0.52in 0.58in;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+      .screen-toolbar {
+        max-width: 7.38in;
+        margin: 0 auto 14px auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+        color: #333;
+      }
+      .screen-toolbar a,
+      .screen-toolbar button {
+        background: #111111;
+        color: #ffffff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .screen-toolbar a.secondary {
+        background: #ffffff;
+        color: #111111;
+        border: 1px solid #cccccc;
+      }
+    }
+
+    @media print {
+      .screen-toolbar {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .page {
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+      }
+      a {
+        color: #111111;
+        text-decoration: none;
+      }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 7pt;
+    }
+
+    h1 {
+      font-size: 16.5pt;
+      font-weight: 700;
+      letter-spacing: 0.6pt;
+      text-transform: uppercase;
+      margin-bottom: 2pt;
+      color: #000000;
+    }
+
+    .subtitle {
+      font-size: 9.6pt;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 3pt;
+    }
+
+    .contact {
+      font-size: 8.8pt;
+      color: #222222;
+      line-height: 1.35;
+    }
+
+    .contact a {
+      color: #111111;
+      text-decoration: none;
+    }
+
+    .contact .sep {
+      margin: 0 5pt;
+      color: #555555;
+    }
+
+    section {
+      margin-top: 7.5pt;
+    }
+
+    h2 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7pt;
+      border-bottom: 1px solid #111111;
+      padding-bottom: 1.5pt;
+      margin-bottom: 4.5pt;
+      color: #000000;
+    }
+
+    .summary-text {
+      text-align: justify;
+    }
+
+    .entry {
+      margin-bottom: 5.5pt;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 9.4pt;
+      color: #000000;
+    }
+
+    .entry-title a {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .entry-period {
+      font-size: 8.9pt;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #111111;
+    }
+
+    .entry-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+      font-style: italic;
+      font-size: 8.8pt;
+      color: #222222;
+      margin-top: 0.5pt;
+      margin-bottom: 2pt;
+    }
+
+    .entry-tech {
+      font-size: 8.6pt;
+      color: #222222;
+      margin-bottom: 2pt;
+    }
+
+    .entry-tech strong {
+      font-weight: 700;
+    }
+
+    ul.bullets {
+      margin-left: 13pt;
+      margin-top: 1.5pt;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1.8pt;
+      text-align: justify;
+    }
+
+    ul.bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list {
+      list-style: none;
+      margin: 0;
+    }
+
+    .skills-list li {
+      margin-bottom: 2pt;
+    }
+
+    .skills-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .skills-list strong {
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-toolbar">
+    <a class="secondary" href="index.html">← Volver al CV Web</a>
+    <div style="display:flex; gap:8px;">
+      <a href="CV_Darwin_Rincon_Harvard.pdf" download>Descargar PDF</a>
+      <button type="button" onclick="window.print()">Imprimir</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>Darwin Joseph Rincón Chacón</h1>
+      <div class="subtitle">Ingeniero en Informática — Desarrollador Backend &amp; Web (Python · Django · APIs REST · MySQL)</div>
+      <div class="contact">San Cristóbal, Táchira, Venezuela<span class="sep">|</span><a href="tel:+584147191990">+58 414-7191990</a><span class="sep">|</span><a href="mailto:darwinrincon540@gmail.com">darwinrincon540@gmail.com</a><span class="sep">|</span><a href="https://github.com/DarGt">github.com/DarGt</a><span class="sep">|</span><a href="https://dargt.github.io">dargt.github.io</a></div>
+    </header>
+
+    <section>
+      <h2>Perfil Profesional</h2>
+      <p class="summary-text">Ingeniero en Informática egresado de la UPTAIET con enfoque en desarrollo backend y aplicaciones web con Python, Django y Django REST Framework. Experiencia construyendo APIs REST seguras con JWT, control de acceso basado en roles (RBAC), documentación OpenAPI/Swagger, pagos con Stripe y bases de datos relacionales MySQL, complementada con experiencia operativa en e-commerce internacional (Amazon España).</p>
+    </section>
+
+    <section>
+      <h2>Experiencia Profesional</h2>
+      
+            <article class="entry">
+              <div class="entry-header">
+                <span class="entry-title">Especialista de Operaciones E-Commerce (Amazon)</span>
+                <span class="entry-period">Oct. 2023 – Dic. 2023</span>
+              </div>
+              <div class="entry-sub">
+                <span>Gestión de Comercios E-Commerce — Mercado España</span>
+                <span>Remoto</span>
+              </div>
+              <ul class="bullets"><li>Administré la operación diaria de tiendas de empresas españolas en Amazon durante la campaña de temporada alta (Q4).</li><li>Realicé seguimiento continuo de métricas de ventas, desempeño de catálogo e indicadores comerciales para respaldar decisiones de negocio.</li><li>Coordiné reportes periódicos y control operativo cumpliendo estándares de servicio para clientes internacionales.</li></ul>
+            </article>
+            
+    </section>
+
+    <section>
+      <h2>Proyectos Destacados</h2>
+      
+            <article class="entry">
+              <div class="entry-header">
+                <span class="entry-title"><a href="https://github.com/DarGt/Proyecto-de-3er-a-o">Sistema Integral de E-Commerce, Inventario y API REST (Ferretería)</a></span>
+                <span class="entry-period">2025 – 2026</span>
+              </div>
+              <div class="entry-sub">
+                <span>Aplicación Web Full-Stack &amp; Backend Móvil · Proyecto Colaborativo</span>
+                <span><a href="https://github.com/DarGt/Proyecto-de-3er-a-o">github.com/DarGt/Proyecto-de-3er-a-o</a></span>
+              </div>
+              <div class="entry-tech"><strong>Tecnologías:</strong> Python, Django 6, DRF, MySQL, JWT, RBAC, Swagger/OpenAPI, Stripe, Django Unfold, Bootstrap 5</div>
+              <ul class="bullets"><li>Diseñé e implementé endpoints REST con Django REST Framework, autenticación JWT (SimpleJWT), paginación, filtros avanzados y documentación interactiva con Swagger/OpenAPI y ReDoc.</li><li>Implementé control de acceso basado en roles (RBAC), dashboard de reportes ejecutivos, panel administrativo personalizado con Django Unfold y exportación de datos.</li><li>Integré pagos con Stripe, alertas de inventario bajo, notificaciones SMTP y generación automatizada de recibos y reportes en PDF (WeasyPrint/FPDF) trabajando con flujo de ramas en Git.</li></ul>
+            </article>
+            
+
+            <article class="entry">
+              <div class="entry-header">
+                <span class="entry-title"><a href="https://github.com/DarGt/los-toros-cotizaciones">Sistema de Cotización y Control Automotriz — Los Toros (Chile)</a></span>
+                <span class="entry-period">2024 – 2026</span>
+              </div>
+              <div class="entry-sub">
+                <span>Aplicación de Escritorio · Facturación y Gestión de Taller</span>
+                <span><a href="https://github.com/DarGt/los-toros-cotizaciones">github.com/DarGt/los-toros-cotizaciones</a></span>
+              </div>
+              <div class="entry-tech"><strong>Tecnologías:</strong> Python, CustomTkinter, MySQL, FPDF, PBKDF2, RBAC, unittest</div>
+              <ul class="bullets"><li>Automaticé el registro de clientes (RUT) y vehículos (patente, VIN) con cálculo exacto de mano de obra, repuestos, total neto e IVA del 19% (Chile) y emisión de cotizaciones PDF numeradas secuencialmente.</li><li>Implementé autenticación con contraseñas hasheadas (PBKDF2-HMAC-SHA256) y control de permisos de dos niveles (Administrador / Empleado) restringiendo la eliminación de registros en UI y repositorio.</li><li>Modelé el esquema relacional en MySQL con llaves foráneas, consultas SQL parametrizadas y pruebas unitarias automatizadas con unittest.</li></ul>
+            </article>
+            
+    </section>
+
+    <section>
+      <h2>Formación Académica</h2>
+      
+            <article class="entry">
+              <div class="entry-header">
+                <span class="entry-title">Ingeniería en Informática</span>
+                <span class="entry-period">2022 – 2026</span>
+              </div>
+              <div class="entry-sub">
+                <span>Universidad Politécnica Territorial Agroindustrial del Estado Táchira (UPTAIET)</span>
+                <span>San Cristóbal, Venezuela</span>
+              </div>
+              <ul class="bullets"><li>Título universitario en Ingeniería en Informática. Enfoque en ingeniería de software, bases de datos relacionales y desarrollo de aplicaciones web.</li></ul>
+            </article>
+            
+    </section>
+
+    <section>
+      <h2>Habilidades Técnicas e Idiomas</h2>
+      <ul class="skills-list">
+        <li><strong>Lenguajes:</strong> Python, JavaScript, SQL, HTML5, CSS3</li>
+<li><strong>Frameworks y Librerías:</strong> Django, Django REST Framework, Bootstrap 5, Django Unfold, CustomTkinter, WeasyPrint, FPDF</li>
+<li><strong>Bases de Datos y APIs:</strong> MySQL, APIs REST, JWT (SimpleJWT), RBAC, Swagger / OpenAPI, Stripe</li>
+<li><strong>Herramientas y Prácticas:</strong> Git, GitHub (GitFlow / ramas), Postman, VS Code, XAMPP, Pruebas unitarias (unittest)</li>
+        <li><strong>Idiomas:</strong> Español (Nativo), Inglés (Intermedio B1)</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
