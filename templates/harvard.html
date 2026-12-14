@@ -235,10 +235,11 @@
 </head>
 <body>
   <div class="screen-toolbar">
-    <a class="secondary" href="index.html">← Volver al CV Web</a>
+    <a class="secondary" href="{{WEB_INDEX_HREF}}">{{LBL_BACK_WEB}}</a>
     <div style="display:flex; gap:8px;">
-      <a href="{{PDF_FILENAME}}" download>Descargar PDF</a>
-      <button type="button" onclick="window.print()">Imprimir</button>
+      <a class="secondary" href="{{ALT_HARVARD_HREF}}">{{LBL_SWITCH_LANG}}</a>
+      <a href="{{PDF_FILENAME}}" download>{{LBL_DOWNLOAD_PDF}}</a>
+      <button type="button" onclick="window.print()">{{LBL_PRINT}}</button>
     </div>
   </div>
 
@@ -250,27 +251,27 @@
     </header>
 
     <section>
-      <h2>Perfil Profesional</h2>
+      <h2>{{LBL_SUMMARY}}</h2>
       <p class="summary-text">{{SUMMARY}}</p>
     </section>
 
     <section>
-      <h2>Experiencia Profesional</h2>
+      <h2>{{LBL_EXPERIENCE}}</h2>
       {{EXPERIENCE_HTML}}
     </section>
 
     <section>
-      <h2>Proyectos Destacados</h2>
+      <h2>{{LBL_PROJECTS}}</h2>
       {{PROJECTS_HTML}}
     </section>
 
     <section>
-      <h2>Formación Académica</h2>
+      <h2>{{LBL_EDUCATION}}</h2>
       {{EDUCATION_HTML}}
     </section>
 
     <section>
-      <h2>Habilidades Técnicas e Idiomas</h2>
+      <h2>{{LBL_SKILLS}}</h2>
       <ul class="skills-list">
         {{SKILLS_HTML}}
         {{LANGUAGES_HTML}}

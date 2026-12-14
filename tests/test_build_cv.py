@@ -4,7 +4,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.build_cv import DEFAULT_CV_JSON, build_all, render_harvard_html, render_web_html
+from scripts.build_cv import (
+    DEFAULT_CV_EN_JSON,
+    DEFAULT_CV_JSON,
+    build_all,
+    build_bilingual_site,
+    render_harvard_html,
+    render_web_html,
+)
 from scripts.validate_cv import validate_cv_data
 
 
@@ -130,6 +137,27 @@ class TestRenderAndBuild(unittest.TestCase):
                 1,
                 f"Expected strict 1-page Harvard PDF, got {page_count} pages.",
             )
+
+    def test_english_cv_uses_english_headings_and_builds_strictly_one_page_pdf(self):
+        en_data = json.loads(DEFAULT_CV_EN_JSON.read_text(encoding="utf-8"))
+        self.assertEqual(validate_cv_data(en_data), [])
+
+        harvard_en = render_harvard_html(en_data)
+        self.assertIn("Professional Summary", harvard_en)
+        self.assertIn("Featured Projects", harvard_en)
+        self.assertNotIn("Perfil Profesional", harvard_en)
+
+        web_en = render_web_html(en_data)
+        self.assertIn("CV_Darwin_Rincon_Harvard_EN.pdf", web_en)
+        self.assertIn('href="index.html"', web_en)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            outputs = build_bilingual_site(dist_dir=Path(tmp) / "dist", generate_pdf=True)
+            for key in ("es_web", "es_harvard", "es_pdf", "en_web", "en_harvard", "en_pdf"):
+                self.assertTrue(outputs[key].exists(), f"Missing output {key}")
+
+            en_pages = len(re.findall(rb"/Type\s*/Page\b", outputs["en_pdf"].read_bytes()))
+            self.assertEqual(en_pages, 1, f"Expected 1-page EN Harvard PDF, got {en_pages}")
 
 
 if __name__ == "__main__":

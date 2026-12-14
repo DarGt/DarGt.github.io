@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "lang": "en",
+    "pdf_filename": "CV_Darwin_Rincon_Harvard_EN.pdf",
+    "page_title": "Darwin Rincón — Informatics Engineer | Python & Django Developer",
+    "meta_description": "Web CV and Harvard resume of Darwin Joseph Rincón Chacón, Informatics Engineer (UPTAIET) focused on Python, Django, Django REST Framework, and MySQL backend development."
+  },
+  "basics": {
+    "name": "Darwin Joseph Rincón Chacón",
+    "short_name": "Darwin Rincón",
+    "title": "Informatics Engineer",
+    "headline": "Backend & Web Developer (Python · Django · REST APIs · MySQL)",
+    "availability": "Open to remote and on-site engineering roles",
+    "location": "San Cristóbal, Táchira, Venezuela",
+    "phone": "+58 414-7191990",
+    "phone_href": "+584147191990",
+    "email": "darwinrincon540@gmail.com",
+    "github": "https://github.com/DarGt",
+    "github_label": "github.com/DarGt",
+    "website": "https://dargt.github.io/en.html",
+    "website_label": "dargt.github.io",
+    "linkedin": "",
+    "linkedin_label": "",
+    "summary": "Informatics Engineer graduated from UPTAIET focused on backend and web application development with Python, Django, and Django REST Framework. Experienced building secure REST APIs with JWT authentication, role-based access control (RBAC), Swagger/OpenAPI documentation, Stripe payments, and MySQL databases, complemented by international e-commerce operations experience (Amazon Spain)."
+  },
+  "experience": [
+    {
+      "role": "E-Commerce Operations Specialist (Amazon)",
+      "company": "E-Commerce Store Management — Spain Market",
+      "location": "Remote",
+      "period": "Oct 2023 – Dec 2023",
+      "highlights": [
+        "Managed day-to-day Amazon storefront operations for Spanish business clients during peak Q4 season.",
+        "Tracked sales KPIs, catalog performance, and commercial metrics to support operational and business decisions.",
+        "Prepared recurring performance reports and coordinated operational workflows meeting international client standards."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Full-Stack E-Commerce, Inventory & REST API Platform (Hardware Store)",
+      "subtitle": "Web Application & Mobile Backend · Collaborative Project",
+      "period": "2025 – 2026",
+      "repo_url": "https://github.com/DarGt/Proyecto-de-3er-a-o",
+      "repo_label": "github.com/DarGt/Proyecto-de-3er-a-o",
+      "tech": [
+        "Python",
+        "Django 6",
+        "DRF",
+        "MySQL",
+        "JWT",
+        "RBAC",
+        "Swagger/OpenAPI",
+        "Stripe",
+        "Django Unfold",
+        "Bootstrap 5"
+      ],
+      "summary": "Full-stack e-commerce, inventory management, and REST API backend powering both a web storefront and a Flutter mobile app.",
+      "highlights": [
+        "Designed and implemented REST endpoints with Django REST Framework, JWT authentication (SimpleJWT), pagination, filtering, and interactive Swagger/OpenAPI and ReDoc documentation.",
+        "Built role-based access control (RBAC), an executive analytics dashboard API, and a customized Django Unfold admin panel with data import/export.",
+        "Integrated Stripe checkout payments, low-stock alerts, SMTP email notifications, and automated PDF receipts/reports (WeasyPrint/FPDF) using Git feature-branch workflows."
+      ]
+    },
+    {
+      "name": "Automotive Quotation & Workshop Management System — Los Toros (Chile)",
+      "subtitle": "Desktop Application · Billing & Repair Control",
+      "period": "2024 – 2026",
+      "repo_url": "https://github.com/DarGt/los-toros-cotizaciones",
+      "repo_label": "github.com/DarGt/los-toros-cotizaciones",
+      "tech": [
+        "Python",
+        "CustomTkinter",
+        "MySQL",
+        "FPDF",
+        "PBKDF2",
+        "RBAC",
+        "unittest"
+      ],
+      "summary": "Desktop application built for an automotive body and paint workshop in Chile to manage clients, vehicles, tax-compliant quotes, and PDF generation.",
+      "highlights": [
+        "Automated client (Chilean RUT) and vehicle (plate, VIN) registration with precise Decimal calculation of labor, parts, net subtotal, 19% Chilean VAT (IVA), and sequentially numbered PDF quotes.",
+        "Implemented PBKDF2-HMAC-SHA256 password hashing and two-tier role permissions (Admin / Employee), restricting record deletion at both UI and repository layers.",
+        "Designed a normalized MySQL relational schema with foreign keys, parameterized SQL queries, and automated unit tests using Python unittest."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Eng. in Informatics Engineering (Ingeniería en Informática)",
+      "institution": "Universidad Politécnica Territorial Agroindustrial del Estado Táchira (UPTAIET)",
+      "location": "San Cristóbal, Venezuela",
+      "period": "2022 – 2026",
+      "details": "Degree earned in Informatics Engineering. Core focus on software engineering, relational databases, and web systems development."
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Python", "JavaScript", "SQL", "HTML5", "CSS3"]
+    },
+    {
+      "category": "Frameworks & Libraries",
+      "items": ["Django", "Django REST Framework", "Bootstrap 5", "Django Unfold", "CustomTkinter", "WeasyPrint", "FPDF"]
+    },
+    {
+      "category": "Databases & APIs",
+      "items": ["MySQL", "REST APIs", "JWT (SimpleJWT)", "RBAC", "Swagger / OpenAPI", "Stripe"]
+    },
+    {
+      "category": "Tools & Practices",
+      "items": ["Git", "GitHub (GitFlow / branching)", "Postman", "VS Code", "XAMPP", "Unit Testing (unittest)"]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Spanish",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "Intermediate B1"
+    }
+  ]
+}

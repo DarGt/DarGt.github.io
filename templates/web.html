@@ -459,15 +459,16 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#">{{SHORT_NAME}}</a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#educacion">Educación</a>
-        <a href="#habilidades">Stack</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#proyectos">{{NAV_PROJECTS}}</a>
+        <a href="#experiencia">{{NAV_EXPERIENCE}}</a>
+        <a href="#educacion">{{NAV_EDUCATION}}</a>
+        <a href="#habilidades">{{NAV_SKILLS}}</a>
       </nav>
       <div class="nav-actions">
-        <button id="themeToggle" class="btn-icon" type="button" aria-label="Cambiar tema">Tema</button>
-        <a class="btn btn-primary" href="{{PDF_FILENAME}}" download>CV Harvard (PDF)</a>
+        <a class="btn-icon" href="{{ALT_WEB_HREF}}" title="{{LBL_SWITCH_LANG}}">{{LBL_SWITCH_SHORT}}</a>
+        <button id="themeToggle" class="btn-icon" type="button" aria-label="{{LBL_TOGGLE_THEME}}" data-light="{{LBL_THEME_LIGHT}}" data-dark="{{LBL_THEME_DARK}}">{{LBL_THEME_LIGHT}}</button>
+        <a class="btn btn-primary" href="{{PDF_FILENAME}}" download>{{LBL_TOP_PDF}}</a>
       </div>
     </div>
   </header>
@@ -483,9 +484,10 @@
       <p class="hero-summary">{{SUMMARY}}</p>
 
       <div class="hero-cta">
-        <a class="btn btn-primary" href="{{PDF_FILENAME}}" download>Descargar CV Formato Harvard (PDF)</a>
-        <a class="btn btn-ghost" href="harvard.html">Ver versión Harvard</a>
-        <button id="copyEmailBtn" class="btn btn-ghost" type="button" data-email="{{EMAIL}}">Copiar correo</button>
+        <a class="btn btn-primary" href="{{PDF_FILENAME}}" download>{{LBL_CTA_PDF}}</a>
+        <a class="btn btn-ghost" href="{{HARVARD_HREF}}">{{LBL_CTA_HARVARD}}</a>
+        <a class="btn btn-ghost" href="{{ALT_PDF_FILENAME}}" download>{{LBL_CTA_ALT_PDF}}</a>
+        <button id="copyEmailBtn" class="btn btn-ghost" type="button" data-email="{{EMAIL}}" data-copied="{{LBL_COPIED_PREFIX}}">{{LBL_COPY_EMAIL}}</button>
         <a class="btn btn-ghost" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
         {{LINKEDIN_BTN_HTML}}
       </div>
@@ -500,8 +502,8 @@
 
     <section id="proyectos" class="block">
       <div class="section-head">
-        <h2>Proyectos Destacados</h2>
-        <span class="section-kicker">Ingeniería aplicada</span>
+        <h2>{{SEC_PROJECTS}}</h2>
+        <span class="section-kicker">{{KICKER_PROJECTS}}</span>
       </div>
       <div class="projects-grid">
         {{WEB_PROJECTS_HTML}}
@@ -510,8 +512,8 @@
 
     <section id="experiencia" class="block">
       <div class="section-head">
-        <h2>Experiencia Profesional</h2>
-        <span class="section-kicker">Entorno comercial</span>
+        <h2>{{SEC_EXPERIENCE}}</h2>
+        <span class="section-kicker">{{KICKER_EXPERIENCE}}</span>
       </div>
       <div class="timeline">
         {{WEB_EXPERIENCE_HTML}}
@@ -520,8 +522,8 @@
 
     <section id="educacion" class="block">
       <div class="section-head">
-        <h2>Formación Académica</h2>
-        <span class="section-kicker">Título universitario</span>
+        <h2>{{SEC_EDUCATION}}</h2>
+        <span class="section-kicker">{{KICKER_EDUCATION}}</span>
       </div>
       <div class="timeline">
         {{WEB_EDUCATION_HTML}}
@@ -530,8 +532,8 @@
 
     <section id="habilidades" class="block">
       <div class="section-head">
-        <h2>Stack Técnico e Idiomas</h2>
-        <span class="section-kicker">Herramientas</span>
+        <h2>{{SEC_SKILLS}}</h2>
+        <span class="section-kicker">{{KICKER_SKILLS}}</span>
       </div>
       <div class="skills-grid">
         {{WEB_SKILLS_HTML}}
@@ -542,7 +544,8 @@
     <footer>
       <span>{{NAME}} · {{TITLE}}</span>
       <div style="display:flex; gap:16px;">
-        <a href="harvard.html">Versión Harvard</a>
+        <a href="{{ALT_WEB_HREF}}">{{LBL_SWITCH_LANG}}</a>
+        <a href="{{HARVARD_HREF}}">{{LBL_FOOTER_HARVARD}}</a>
         <a href="{{PDF_FILENAME}}" download>PDF ATS</a>
         <a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
@@ -561,7 +564,7 @@
 
       function applyTheme(theme) {
         root.setAttribute("data-theme", theme);
-        toggle.textContent = theme === "dark" ? "Claro" : "Oscuro";
+        toggle.textContent = theme === "dark" ? toggle.dataset.light : toggle.dataset.dark;
       }
 
       applyTheme(initial);
@@ -588,9 +591,10 @@
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
           const email = copyBtn.getAttribute("data-email");
+          const prefix = copyBtn.getAttribute("data-copied") || "Copied: ";
           if (navigator.clipboard && email) {
             navigator.clipboard.writeText(email).then(function () {
-              showToast("Correo copiado: " + email);
+              showToast(prefix + email);
             });
           } else {
             window.location.href = "mailto:" + email;

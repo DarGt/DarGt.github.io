@@ -1,22 +1,24 @@
-# Darwin Rincón — CV Web + CV Formato Harvard (Fuente Única)
+# Darwin Rincón — CV Web & CV Formato Harvard Bilingüe (ES / EN)
 
-Repositorio de fuente única (`data/cv.json`) que genera automáticamente:
+Repositorio de fuente única (`data/cv.json` y `data/cv.en.json`) que genera automáticamente:
 
-1. **CV Web interactivo (`dist/index.html`)** — modo claro/oscuro, responsivo, proyectos destacados y botón de descarga directa del PDF.
-2. **CV Formato Harvard ATS-friendly (`dist/CV_Darwin_Rincon_Harvard.pdf`)** — 1 página, una sola columna, texto 100% seleccionable y enlaces clicables.
-3. **Vista HTML del formato Harvard (`dist/harvard.html`)** — lista para revisar o imprimir.
+1. **CV Web interactivo en Español (`dist/index.html`) e Inglés (`dist/en.html`)** — modo claro/oscuro, selector `ES / EN`, proyectos destacados y descarga directa de ambos PDFs.
+2. **CV Formato Harvard ATS-friendly (estrictamente 1 página):**
+   - Español: `dist/CV_Darwin_Rincon_Harvard.pdf`
+   - Inglés: `dist/CV_Darwin_Rincon_Harvard_EN.pdf`
+3. **Vistas HTML imprimibles (`dist/harvard.html` y `dist/harvard-en.html`)**.
 
 ## Cómo actualizar tu CV en 2 pasos
 
-1. Edita únicamente `data/cv.json` (por ejemplo, para agregar tu enlace de LinkedIn, un nuevo proyecto o un empleo).
-2. Ejecuta:
+1. Edita `data/cv.json` (Español) y/o `data/cv.en.json` (Inglés).
+2. Ejecuta pruebas y regenera todo:
    ```bash
    python -m unittest discover -s tests -v
    python scripts/build_cv.py
    ```
 
-Los archivos actualizados se generan en `dist/`.
+Las pruebas automatizadas verifican que no haya placeholders, que el HTML esté escapado correctamente y que ambos PDFs Harvard mantengan **estrictamente 1 página**.
 
-## Publicación gratuita en GitHub Pages
+## Publicación automática (GitHub Pages)
 
-Al subir este repositorio como `DarGt/DarGt.github.io` (con GitHub Pages configurado en **GitHub Actions**), cada `git push` a `main` reconstruye y publica automáticamente tu CV Web y tu PDF en `https://dargt.github.io`.
+Cada `git push` a `main` ejecuta `.github/workflows/deploy-pages.yml`, corre las pruebas, reconstruye `dist/` y publica en https://dargt.github.io/.

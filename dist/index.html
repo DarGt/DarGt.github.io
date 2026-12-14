@@ -459,14 +459,15 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#">Darwin Rincón</a>
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#proyectos">Proyectos</a>
         <a href="#experiencia">Experiencia</a>
         <a href="#educacion">Educación</a>
         <a href="#habilidades">Stack</a>
       </nav>
       <div class="nav-actions">
-        <button id="themeToggle" class="btn-icon" type="button" aria-label="Cambiar tema">Tema</button>
+        <a class="btn-icon" href="en.html" title="English version">EN</a>
+        <button id="themeToggle" class="btn-icon" type="button" aria-label="Cambiar tema" data-light="Claro" data-dark="Oscuro">Claro</button>
         <a class="btn btn-primary" href="CV_Darwin_Rincon_Harvard.pdf" download>CV Harvard (PDF)</a>
       </div>
     </div>
@@ -483,9 +484,10 @@
       <p class="hero-summary">Ingeniero en Informática egresado de la UPTAIET con enfoque en desarrollo backend y aplicaciones web con Python, Django y Django REST Framework. Experiencia construyendo APIs REST seguras con JWT, control de acceso basado en roles (RBAC), documentación OpenAPI/Swagger, pagos con Stripe y bases de datos relacionales MySQL, complementada con experiencia operativa en e-commerce internacional (Amazon España).</p>
 
       <div class="hero-cta">
-        <a class="btn btn-primary" href="CV_Darwin_Rincon_Harvard.pdf" download>Descargar CV Formato Harvard (PDF)</a>
+        <a class="btn btn-primary" href="CV_Darwin_Rincon_Harvard.pdf" download>Descargar CV Harvard (ES)</a>
         <a class="btn btn-ghost" href="harvard.html">Ver versión Harvard</a>
-        <button id="copyEmailBtn" class="btn btn-ghost" type="button" data-email="darwinrincon540@gmail.com">Copiar correo</button>
+        <a class="btn btn-ghost" href="CV_Darwin_Rincon_Harvard_EN.pdf" download>Resume PDF (EN)</a>
+        <button id="copyEmailBtn" class="btn btn-ghost" type="button" data-email="darwinrincon540@gmail.com" data-copied="Correo copiado: ">Copiar correo</button>
         <a class="btn btn-ghost" href="https://github.com/DarGt" target="_blank" rel="noopener noreferrer">GitHub</a>
         
       </div>
@@ -613,6 +615,7 @@
     <footer>
       <span>Darwin Joseph Rincón Chacón · Ingeniero en Informática</span>
       <div style="display:flex; gap:16px;">
+        <a href="en.html">English version</a>
         <a href="harvard.html">Versión Harvard</a>
         <a href="CV_Darwin_Rincon_Harvard.pdf" download>PDF ATS</a>
         <a href="https://github.com/DarGt" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -632,7 +635,7 @@
 
       function applyTheme(theme) {
         root.setAttribute("data-theme", theme);
-        toggle.textContent = theme === "dark" ? "Claro" : "Oscuro";
+        toggle.textContent = theme === "dark" ? toggle.dataset.light : toggle.dataset.dark;
       }
 
       applyTheme(initial);
@@ -659,9 +662,10 @@
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
           const email = copyBtn.getAttribute("data-email");
+          const prefix = copyBtn.getAttribute("data-copied") || "Copied: ";
           if (navigator.clipboard && email) {
             navigator.clipboard.writeText(email).then(function () {
-              showToast("Correo copiado: " + email);
+              showToast(prefix + email);
             });
           } else {
             window.location.href = "mailto:" + email;
